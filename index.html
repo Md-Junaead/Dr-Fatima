@@ -398,6 +398,7 @@
             justify-content: center;
             font-size: 1.15rem;
             box-shadow: 0 4px 14px rgba(139, 92, 246, .3);
+            flex-shrink: 0;
         }
 
         .n-logo-text {
@@ -450,6 +451,8 @@
             flex-direction: column;
             gap: 5px;
             cursor: pointer;
+            padding: 4px;
+            flex-shrink: 0;
         }
 
         .hamburger span {
@@ -459,6 +462,50 @@
             background: var(--deep);
             border-radius: 2px;
             transition: .3s;
+        }
+
+        /* Mobile nav menu */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 68px;
+            left: 0;
+            right: 0;
+            background: rgba(249, 245, 255, .97);
+            backdrop-filter: blur(18px);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+            z-index: 99;
+            flex-direction: column;
+            gap: 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav.open {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            font-size: .95rem;
+            font-weight: 600;
+            color: var(--muted);
+            transition: color .2s;
+            padding: .4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--lavender);
+        }
+
+        .mobile-nav .n-book {
+            text-align: center;
+            display: block;
+            padding: .75rem 1.35rem !important;
         }
 
         /* ============================================================
@@ -485,7 +532,7 @@
 
         .hero-title {
             font-family: var(--font-head);
-            font-size: clamp(3rem, 5.5vw, 4.5rem);
+            font-size: clamp(2.4rem, 5.5vw, 4.5rem);
             font-weight: 800;
             line-height: 1.04;
             color: var(--deep);
@@ -1474,6 +1521,8 @@
             border-top: 1px solid rgba(255, 255, 255, .08);
             padding-top: 1.5rem;
             font-size: .76rem;
+            flex-wrap: wrap;
+            gap: .75rem;
         }
 
         /* ============================================================
@@ -1510,45 +1559,14 @@
         }
 
         /* ============================================================
-       RESPONSIVE
+       RESPONSIVE — Tablet (max 960px)
        ============================================================ */
         @media(max-width:960px) {
-
-            .hero-inner,
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
+            .container {
+                padding: 0 1.5rem;
             }
 
-            .hero-visual {
-                order: -1;
-            }
-
-            .photo-wrap {
-                width: 300px;
-                height: 370px;
-            }
-
-            .svc-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .stats-inner {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .test-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .appt-card {
-                grid-template-columns: 1fr;
-            }
-
-            .f-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
+            /* Navbar */
             .n-links {
                 display: none;
             }
@@ -1557,24 +1575,39 @@
                 display: flex;
             }
 
-            .cred-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media(max-width:600px) {
-
-            .svc-grid,
-            .test-grid {
-                grid-template-columns: 1fr;
+            /* Hero */
+            .hero {
+                padding: 7rem 0 4rem;
             }
 
-            .stats-inner {
-                grid-template-columns: 1fr 1fr;
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
             }
 
-            .f-grid {
-                grid-template-columns: 1fr;
+            .hero-visual {
+                order: -1;
+            }
+
+            .hero-sub {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .info-chips {
+                justify-content: center;
+            }
+
+            /* Photo */
+            .photo-wrap {
+                width: 280px;
+                height: 340px;
             }
 
             .fbubble.tl {
@@ -1583,6 +1616,341 @@
 
             .fbubble.br {
                 right: 0;
+            }
+
+            .orbit-1 {
+                width: 360px;
+                height: 360px;
+                margin: -180px 0 0 -180px;
+            }
+
+            .orbit-2 {
+                width: 420px;
+                height: 420px;
+                margin: -210px 0 0 -210px;
+            }
+
+            /* Services grid */
+            .svc-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Stats */
+            .stats-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* About */
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-vis {
+                height: 420px;
+                max-width: 520px;
+                margin: 0 auto;
+                width: 100%;
+            }
+
+            .av-namecard {
+                right: 0;
+            }
+
+            .av-years {
+                right: 0;
+            }
+
+            /* Cred grid */
+            .cred-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            /* Testimonials */
+            .test-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Appointment */
+            .appt-card {
+                grid-template-columns: 1fr;
+                padding: 3rem 2.5rem;
+            }
+
+            .appt-btns {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            /* Footer */
+            .f-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* ============================================================
+       RESPONSIVE — Mobile (max 640px)
+       ============================================================ */
+        @media(max-width:640px) {
+            .container {
+                padding: 0 1.1rem;
+            }
+
+            /* Hero */
+            .hero {
+                padding: 6rem 0 3rem;
+                min-height: auto;
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 8vw, 2.8rem);
+            }
+
+            .hero-sub {
+                font-size: .92rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+                font-size: .88rem;
+                padding: .85rem 1.5rem;
+            }
+
+            /* Photo */
+            .photo-wrap {
+                width: 230px;
+                height: 280px;
+            }
+
+            .fbubble {
+                padding: .6rem .85rem;
+            }
+
+            .fb-em {
+                font-size: 1.2rem;
+            }
+
+            .fb-txt strong {
+                font-size: .78rem;
+            }
+
+            .fb-txt {
+                font-size: .68rem;
+            }
+
+            .fbubble.tl {
+                top: 10px;
+                left: -5px;
+            }
+
+            .fbubble.br {
+                bottom: 20px;
+                right: -5px;
+            }
+
+            .orbit-1 {
+                width: 300px;
+                height: 300px;
+                margin: -150px 0 0 -150px;
+            }
+
+            .orbit-2 {
+                width: 350px;
+                height: 350px;
+                margin: -175px 0 0 -175px;
+            }
+
+            /* Age strip */
+            .age-strip {
+                padding: 1rem 0 3rem;
+            }
+
+            .age-inner {
+                padding: 1.2rem 1.1rem;
+                gap: 1rem;
+            }
+
+            /* Services */
+            .services {
+                padding: 3rem 0;
+            }
+
+            .svc-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                margin-bottom: 1.8rem;
+            }
+
+            .svc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Stats */
+            .stats-row {
+                padding: 2.5rem 0;
+            }
+
+            .stats-inner {
+                grid-template-columns: repeat(2, 1fr);
+                gap: .85rem;
+            }
+
+            .stat-card {
+                padding: 1.4rem 1rem;
+            }
+
+            .stat-num {
+                font-size: 1.75rem;
+            }
+
+            /* About */
+            .about {
+                padding: 3rem 0;
+            }
+
+            .about-vis {
+                height: 320px;
+            }
+
+            .av-namecard {
+                right: 0;
+                top: auto;
+                bottom: 50%;
+                padding: .8rem 1rem;
+            }
+
+            .av-namecard .nc-name {
+                font-size: .88rem;
+            }
+
+            .av-namecard .nc-tag {
+                font-size: .65rem;
+            }
+
+            .av-years {
+                right: 0;
+                bottom: 0;
+            }
+
+            .cred-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-text {
+                text-align: center;
+            }
+
+            .about-text .btn {
+                width: auto;
+            }
+
+            /* Testimonials */
+            .testimonials {
+                padding: 3rem 0;
+            }
+
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Appointment */
+            .appt {
+                padding: 3rem 0;
+            }
+
+            .appt-card {
+                padding: 2.2rem 1.4rem;
+                border-radius: 24px;
+            }
+
+            .appt-btns {
+                flex-direction: column;
+            }
+
+            .appt-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .appt-contacts {
+                gap: .6rem;
+            }
+
+            .contact-chip {
+                font-size: .75rem;
+                padding: .4rem .85rem;
+            }
+
+            /* Footer */
+            footer {
+                padding: 3rem 0 1.5rem;
+            }
+
+            .f-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .f-brand-desc {
+                max-width: 100%;
+            }
+
+            .f-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: .5rem;
+            }
+
+            /* Scroll top */
+            .scr-top {
+                bottom: 1rem;
+                right: 1rem;
+                width: 40px;
+                height: 40px;
+                font-size: .95rem;
+            }
+        }
+
+        /* ============================================================
+       RESPONSIVE — Very Small (max 380px)
+       ============================================================ */
+        @media(max-width:380px) {
+            .photo-wrap {
+                width: 190px;
+                height: 230px;
+            }
+
+            .orbit-1 {
+                width: 260px;
+                height: 260px;
+                margin: -130px 0 0 -130px;
+            }
+
+            .orbit-2 {
+                width: 300px;
+                height: 300px;
+                margin: -150px 0 0 -150px;
+            }
+
+            .fbubble.tl,
+            .fbubble.br {
+                display: none;
+            }
+
+            .stats-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-actions .btn {
+                font-size: .82rem;
             }
         }
     </style>
@@ -1618,11 +1986,19 @@
                 <li><a href="#appointment" class="n-book">Book Visit</a></li>
             </ul>
 
-            <div class="hamburger" id="hamburger">
+            <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" aria-expanded="false">
                 <span></span><span></span><span></span>
             </div>
         </div>
     </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#testimonials" class="mobile-nav-link">Reviews</a>
+        <a href="#appointment" class="n-book">Book Visit</a>
+    </div>
 
     <!-- ============================================================
        HERO
@@ -2088,22 +2464,29 @@
         }, { threshold: 0.1 });
         rEls.forEach(el => obs.observe(el));
 
-        /* Mobile hamburger */
+        /* Mobile hamburger — rebuilt with proper toggle and close-on-link-click */
         const hbg = document.getElementById('hamburger');
-        const nls = document.querySelector('.n-links');
+        const mobileNav = document.getElementById('mobileNav');
+
         hbg.addEventListener('click', () => {
-            const open = nls.style.display === 'flex';
-            nls.style.display = open ? 'none' : 'flex';
-            nls.style.flexDirection = 'column';
-            nls.style.position = 'absolute';
-            nls.style.top = '68px';
-            nls.style.left = nls.style.right = '0';
-            nls.style.background = 'rgba(249,245,255,.97)';
-            nls.style.padding = '1.5rem 2rem';
-            nls.style.gap = '1.2rem';
-            nls.style.backdropFilter = 'blur(18px)';
-            nls.style.boxShadow = '0 8px 30px rgba(0,0,0,.08)';
-            if (open) nls.style.display = 'none';
+            const isOpen = mobileNav.classList.toggle('open');
+            hbg.setAttribute('aria-expanded', isOpen);
+        });
+
+        /* Close mobile menu when a link is clicked */
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+                hbg.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        /* Close mobile menu on outside click */
+        document.addEventListener('click', (e) => {
+            if (!hbg.contains(e.target) && !mobileNav.contains(e.target)) {
+                mobileNav.classList.remove('open');
+                hbg.setAttribute('aria-expanded', 'false');
+            }
         });
     </script>
 
