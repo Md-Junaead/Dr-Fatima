@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. Fatima — Bloom Pediatric Care</title>
+
+    <!-- Syne (bold display) + Plus Jakarta Sans (clean body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ============================================================
+       COLOR PALETTE — Lavender + Peach + Sage + Gold
+       ============================================================ */
+        :root {
+            --bg: #F9F5FF;
+            /* soft lavender-white page base   */
+            --lavender: #8B5CF6;
+            /* primary purple                  */
+            --lav-mid: #A78BFA;
+            /* medium lavender                 */
+            --lav-pale: #EDE9FE;
+            /* pale lavender tint              */
+            --lav-ultra: #F5F3FF;
+            /* ultra light bg tint             */
+            --peach: #FB923C;
+            /* warm peach-orange accent        */
+            --peach-pale: #FFF0E6;
+            /* pale peach                      */
+            --sage: #34D399;
+            /* fresh sage-green                */
+            --sage-pale: #D1FAE5;
+            /* pale sage                       */
+            --gold: #FBBF24;
+            /* golden sun accent               */
+            --gold-pale: #FEF3C7;
+            /* pale gold                       */
+            --rose: #F472B6;
+            /* soft rose highlight             */
+            --rose-pale: #FCE7F3;
+            /* pale rose                       */
+            --deep: #1E1340;
+            /* very dark purple-navy text      */
+            --muted: #6B7280;
+            /* grey body copy                  */
+            --white: #FFFFFF;
+            --border: rgba(139, 92, 246, 0.12);
+
+            --font-head: 'Syne', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --max-w: 1180px;
+            --radius: 20px;
+        }
+
+        /* ============================================================
+       RESET
+       ============================================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--deep);
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* ============================================================
+       BACKGROUND — layered soft aura blobs
+       ============================================================ */
+        .aura {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .aura-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+        }
+
+        .a1 {
+            width: 700px;
+            height: 700px;
+            background: var(--lavender);
+            opacity: .09;
+            top: -200px;
+            left: -150px;
+            animation: auraMove 24s ease-in-out infinite alternate;
+        }
+
+        .a2 {
+            width: 500px;
+            height: 500px;
+            background: var(--peach);
+            opacity: .1;
+            bottom: -100px;
+            right: -100px;
+            animation: auraMove 20s ease-in-out infinite alternate-reverse;
+        }
+
+        .a3 {
+            width: 420px;
+            height: 420px;
+            background: var(--rose);
+            opacity: .08;
+            top: 40%;
+            left: 50%;
+            animation: auraMove 28s ease-in-out infinite alternate;
+        }
+
+        .a4 {
+            width: 300px;
+            height: 300px;
+            background: var(--gold);
+            opacity: .07;
+            top: 15%;
+            right: 25%;
+            animation: auraMove 18s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes auraMove {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(60px, 50px) scale(1.12);
+            }
+        }
+
+        /* Soft grid overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(139, 92, 246, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, .035) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* ============================================================
+       UTILITIES
+       ============================================================ */
+        .container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity .6s cubic-bezier(.16, 1, .3, 1), transform .6s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger */
+        .sg>*:nth-child(1) {
+            transition-delay: .04s
+        }
+
+        .sg>*:nth-child(2) {
+            transition-delay: .12s
+        }
+
+        .sg>*:nth-child(3) {
+            transition-delay: .20s
+        }
+
+        .sg>*:nth-child(4) {
+            transition-delay: .28s
+        }
+
+        .sg>*:nth-child(5) {
+            transition-delay: .36s
+        }
+
+        .sg>*:nth-child(6) {
+            transition-delay: .44s
+        }
+
+        /* Tag / label */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            padding: .35rem 1rem;
+            border-radius: 100px;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .tag-lav {
+            background: var(--lav-pale);
+            color: var(--lavender);
+        }
+
+        .tag-peach {
+            background: var(--peach-pale);
+            color: var(--peach);
+        }
+
+        .tag-sage {
+            background: var(--sage-pale);
+            color: #059669;
+        }
+
+        /* Pulse dot */
+        .pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pd 1.6s ease-in-out infinite;
+        }
+
+        .pulse.lav {
+            background: var(--lavender);
+        }
+
+        .pulse.pch {
+            background: var(--peach);
+        }
+
+        @keyframes pd {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(2);
+                opacity: .4;
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: .95rem;
+            padding: .9rem 2rem;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .25s, background .2s;
+        }
+
+        .btn-lav {
+            background: var(--lavender);
+            color: var(--white);
+            box-shadow: 0 8px 28px rgba(139, 92, 246, .35);
+        }
+
+        .btn-lav:hover {
+            background: var(--lav-mid);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(139, 92, 246, .45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--lavender);
+            border: 2px solid var(--lavender);
+        }
+
+        .btn-outline:hover {
+            background: var(--lav-pale);
+            transform: translateY(-3px);
+        }
+
+        .btn-peach {
+            background: var(--peach);
+            color: var(--white);
+            box-shadow: 0 8px 28px rgba(251, 146, 60, .3);
+        }
+
+        .btn-peach:hover {
+            background: #f97316;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(251, 146, 60, .4);
+        }
+
+        /* Section headings */
+        .s-label {
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--lavender);
+            margin-bottom: .7rem;
+            display: block;
+        }
+
+        .s-title {
+            font-family: var(--font-head);
+            font-size: clamp(2rem, 3.8vw, 2.85rem);
+            font-weight: 800;
+            line-height: 1.14;
+            color: var(--deep);
+        }
+
+        .s-title em {
+            font-style: italic;
+            color: var(--lavender);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 500;
+        }
+
+        .s-title .pc {
+            color: var(--peach);
+        }
+
+        /* ============================================================
+       NAVBAR
+       ============================================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.1rem 0;
+            transition: background .35s, box-shadow .35s;
+        }
+
+        nav.scrolled {
+            background: rgba(249, 245, 255, .88);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 1px 0 var(--border), 0 4px 24px rgba(0, 0, 0, .05);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo */
+        .n-logo {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+        }
+
+        .n-logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--lavender), var(--lav-mid));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 14px rgba(139, 92, 246, .3);
+        }
+
+        .n-logo-text {
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--deep);
+        }
+
+        .n-logo-text span {
+            color: var(--lavender);
+        }
+
+        .n-links {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .n-links a {
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--muted);
+            transition: color .2s;
+        }
+
+        .n-links a:hover {
+            color: var(--lavender);
+        }
+
+        .n-book {
+            background: var(--lavender);
+            color: var(--white) !important;
+            padding: .5rem 1.35rem;
+            border-radius: 100px;
+            font-weight: 700 !important;
+            font-size: .85rem !important;
+            box-shadow: 0 4px 16px rgba(139, 92, 246, .3);
+            transition: background .2s, transform .2s !important;
+        }
+
+        .n-book:hover {
+            background: var(--lav-mid) !important;
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--deep);
+            border-radius: 2px;
+            transition: .3s;
+        }
+
+        /* ============================================================
+       HERO
+       ============================================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 5rem;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* ---- Hero Text ---- */
+        .hero-tag {
+            margin-bottom: 1.4rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-head);
+            font-size: clamp(3rem, 5.5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.04;
+            color: var(--deep);
+            margin-bottom: 1.3rem;
+        }
+
+        /* Gradient text on name */
+        .name-gradient {
+            background: linear-gradient(90deg, var(--lavender) 0%, var(--rose) 50%, var(--peach) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--muted);
+            max-width: 460px;
+            line-height: 1.8;
+            margin-bottom: 2.2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.8rem;
+        }
+
+        /* Info chips row */
+        .info-chips {
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap;
+        }
+
+        .ic {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 100px;
+            padding: .45rem 1rem;
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--deep);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+        }
+
+        .ic .em {
+            font-size: 1rem;
+        }
+
+        /* ---- Hero Visual ---- */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Main photo — hexagon-ish rounded shape */
+        .photo-wrap {
+            position: relative;
+            width: 380px;
+            height: 460px;
+            z-index: 2;
+        }
+
+        /* Soft gradient ring behind photo */
+        .photo-ring {
+            position: absolute;
+            inset: -16px;
+            border-radius: 50% 40% 55% 45% / 45% 55% 45% 55%;
+            background: linear-gradient(135deg, var(--lavender), var(--rose), var(--peach));
+            opacity: .25;
+            filter: blur(16px);
+            animation: ringMorph 9s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes ringMorph {
+
+            0%,
+            100% {
+                border-radius: 50% 40% 55% 45% / 45% 55% 45% 55%;
+            }
+
+            50% {
+                border-radius: 40% 55% 45% 50% / 55% 40% 55% 40%;
+            }
+        }
+
+        /* Photo itself */
+        .photo-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border-radius: 50% 40% 50% 40% / 40% 50% 40% 50%;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            box-shadow: 0 32px 80px rgba(139, 92, 246, .2);
+            animation: photoMorph 10s ease-in-out infinite;
+        }
+
+        @keyframes photoMorph {
+
+            0%,
+            100% {
+                border-radius: 50% 40% 50% 40% / 40% 50% 40% 50%;
+            }
+
+            33% {
+                border-radius: 42% 48% 42% 48% / 48% 42% 48% 42%;
+            }
+
+            66% {
+                border-radius: 48% 42% 48% 42% / 42% 48% 42% 48%;
+            }
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        /* Decorative dashed orbits */
+        .orbit {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px dashed;
+            top: 50%;
+            left: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orbit-1 {
+            width: 500px;
+            height: 500px;
+            margin: -250px 0 0 -250px;
+            border-color: rgba(139, 92, 246, .18);
+            animation: orbitSpin 28s linear infinite;
+        }
+
+        .orbit-2 {
+            width: 580px;
+            height: 580px;
+            margin: -290px 0 0 -290px;
+            border-color: rgba(251, 146, 60, .12);
+            animation: orbitSpin 40s linear infinite reverse;
+        }
+
+        @keyframes orbitSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Orbit planet dots */
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 3;
+            animation: floatP 5s ease-in-out infinite alternate;
+        }
+
+        .pl1 {
+            width: 16px;
+            height: 16px;
+            background: var(--gold);
+            top: 10px;
+            right: 30px;
+            animation-delay: 0s;
+        }
+
+        .pl2 {
+            width: 12px;
+            height: 12px;
+            background: var(--rose);
+            bottom: 80px;
+            left: -10px;
+            animation-delay: -2s;
+        }
+
+        .pl3 {
+            width: 20px;
+            height: 20px;
+            background: var(--sage);
+            top: 50%;
+            left: -30px;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatP {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                transform: translateY(-16px) scale(1.15);
+            }
+        }
+
+        /* Floating info bubbles */
+        .fbubble {
+            position: absolute;
+            z-index: 4;
+            background: var(--white);
+            border-radius: 18px;
+            padding: .8rem 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .1);
+            animation: fbFloat 5s ease-in-out infinite alternate;
+        }
+
+        .fbubble.tl {
+            top: 30px;
+            left: -60px;
+            animation-delay: 0s;
+        }
+
+        .fbubble.br {
+            bottom: 70px;
+            right: -50px;
+            animation-delay: -2.5s;
+        }
+
+        .fb-em {
+            font-size: 1.5rem;
+        }
+
+        .fb-txt {
+            font-size: .74rem;
+            color: var(--muted);
+            line-height: 1.3;
+        }
+
+        .fb-txt strong {
+            display: block;
+            font-size: .88rem;
+            color: var(--deep);
+            font-weight: 700;
+        }
+
+        @keyframes fbFloat {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-13px);
+            }
+        }
+
+        /* ============================================================
+       AGE STRIP
+       ============================================================ */
+        .age-strip {
+            padding: 1.5rem 0 5rem;
+        }
+
+        .age-inner {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 24px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 24px rgba(139, 92, 246, .07);
+        }
+
+        .age-label {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .age-pills {
+            display: flex;
+            gap: .7rem;
+            flex-wrap: wrap;
+        }
+
+        .ap {
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            background: var(--lav-ultra);
+            border: 1.5px solid var(--border);
+            border-radius: 100px;
+            padding: .45rem 1rem;
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--deep);
+            transition: transform .2s, background .2s, border-color .2s;
+            cursor: default;
+        }
+
+        .ap:hover {
+            transform: translateY(-3px);
+            background: var(--lav-pale);
+            border-color: rgba(139, 92, 246, .3);
+        }
+
+        /* ============================================================
+       SERVICES
+       ============================================================ */
+        .services {
+            padding: 5rem 0;
+        }
+
+        .svc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .svc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+        }
+
+        .svc-card {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            transition: transform .3s, box-shadow .3s, border-color .3s;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Accent corner blob */
+        .svc-card::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            opacity: .15;
+            transition: opacity .3s;
+        }
+
+        .svc-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, .09);
+        }
+
+        .svc-card:hover::after {
+            opacity: .3;
+        }
+
+        /* Color variants */
+        .v-lav {
+            border-top: 4px solid var(--lavender);
+        }
+
+        .v-lav::after {
+            background: var(--lavender);
+        }
+
+        .v-lav:hover {
+            border-color: rgba(139, 92, 246, .35);
+        }
+
+        .v-pch {
+            border-top: 4px solid var(--peach);
+        }
+
+        .v-pch::after {
+            background: var(--peach);
+        }
+
+        .v-pch:hover {
+            border-color: rgba(251, 146, 60, .35);
+        }
+
+        .v-sage {
+            border-top: 4px solid var(--sage);
+        }
+
+        .v-sage::after {
+            background: var(--sage);
+        }
+
+        .v-sage:hover {
+            border-color: rgba(52, 211, 153, .35);
+        }
+
+        .v-rose {
+            border-top: 4px solid var(--rose);
+        }
+
+        .v-rose::after {
+            background: var(--rose);
+        }
+
+        .v-rose:hover {
+            border-color: rgba(244, 114, 182, .35);
+        }
+
+        .v-gold {
+            border-top: 4px solid var(--gold);
+        }
+
+        .v-gold::after {
+            background: var(--gold);
+        }
+
+        .v-gold:hover {
+            border-color: rgba(251, 191, 36, .35);
+        }
+
+        .svc-em {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .svc-card h3 {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: .55rem;
+            color: var(--deep);
+        }
+
+        .svc-card p {
+            font-size: .86rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ============================================================
+       STATS ROW
+       ============================================================ */
+        .stats-row {
+            padding: 4rem 0;
+        }
+
+        .stats-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, .07);
+        }
+
+        .stat-emoji {
+            font-size: 1.8rem;
+            margin-bottom: .75rem;
+        }
+
+        .stat-num {
+            font-family: var(--font-head);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--deep);
+            line-height: 1;
+        }
+
+        .stat-num span {
+            color: var(--lavender);
+        }
+
+        .stat-lbl {
+            font-size: .8rem;
+            color: var(--muted);
+            font-weight: 600;
+            margin-top: .35rem;
+        }
+
+        /* ============================================================
+       ABOUT — DR. FATIMA
+       ============================================================ */
+        .about {
+            padding: 5rem 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        /* Visual side */
+        .about-vis {
+            position: relative;
+            height: 540px;
+        }
+
+        .av-main {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 78%;
+            height: 84%;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 28px 70px rgba(139, 92, 246, .18);
+        }
+
+        .av-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .av-sm {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 48%;
+            height: 48%;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, .1);
+        }
+
+        .av-sm img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Floating name card over photos */
+        .av-namecard {
+            position: absolute;
+            top: 46%;
+            right: -28px;
+            background: linear-gradient(135deg, var(--lavender), var(--lav-mid));
+            color: var(--white);
+            border-radius: 20px;
+            padding: 1.1rem 1.4rem;
+            box-shadow: 0 16px 44px rgba(139, 92, 246, .4);
+            animation: fbFloat 5s ease-in-out infinite alternate;
+        }
+
+        .av-namecard .nc-name {
+            font-family: var(--font-head);
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .av-namecard .nc-tag {
+            font-size: .72rem;
+            opacity: .8;
+            margin-top: .15rem;
+        }
+
+        /* Years badge */
+        .av-years {
+            position: absolute;
+            bottom: 20px;
+            right: -20px;
+            background: var(--gold);
+            color: var(--deep);
+            border-radius: 16px;
+            padding: .9rem 1.1rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, .4);
+            animation: fbFloat 4.5s ease-in-out infinite alternate-reverse;
+        }
+
+        .av-years .yn {
+            font-family: var(--font-head);
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .av-years .yl {
+            font-size: .65rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* Text side */
+        .about-text .s-title {
+            margin-top: .4rem;
+            margin-bottom: .2rem;
+        }
+
+        .fatima-name {
+            font-family: var(--font-head);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--lavender), var(--rose) 60%, var(--peach));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            margin: 0.2rem 0 1rem;
+        }
+
+        .about-bio {
+            font-size: .94rem;
+            color: var(--muted);
+            line-height: 1.82;
+            margin-bottom: 1.8rem;
+        }
+
+        /* Credential cards */
+        .cred-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .85rem;
+            margin-bottom: 2rem;
+        }
+
+        .cred-card {
+            background: var(--lav-ultra);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 1rem 1.1rem;
+            transition: border-color .25s, transform .25s;
+        }
+
+        .cred-card:hover {
+            border-color: rgba(139, 92, 246, .3);
+            transform: translateY(-2px);
+        }
+
+        .cred-card .ci-icon {
+            font-size: 1.2rem;
+            margin-bottom: .45rem;
+        }
+
+        .cred-card .ci-head {
+            font-size: .82rem;
+            font-weight: 700;
+            color: var(--deep);
+            line-height: 1.3;
+        }
+
+        .cred-card .ci-sub {
+            font-size: .74rem;
+            color: var(--muted);
+            margin-top: .2rem;
+        }
+
+        /* ============================================================
+       TESTIMONIALS
+       ============================================================ */
+        .testimonials {
+            padding: 5rem 0;
+        }
+
+        .test-head {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+        }
+
+        .test-card {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .test-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, .07);
+        }
+
+        .tc-stars {
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: .8rem;
+            font-size: .88rem;
+        }
+
+        .tc-q {
+            font-size: .87rem;
+            color: var(--muted);
+            line-height: 1.75;
+            font-style: italic;
+            margin-bottom: 1.3rem;
+        }
+
+        .tc-auth {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+        }
+
+        .tc-av {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--lav-pale);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            border: 2px solid var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+            overflow: hidden;
+        }
+
+        .tc-av img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tc-name {
+            font-weight: 700;
+            font-size: .88rem;
+            color: var(--deep);
+        }
+
+        .tc-role {
+            font-size: .74rem;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+       APPOINTMENT
+       ============================================================ */
+        .appt {
+            padding: 5rem 0;
+        }
+
+        .appt-card {
+            background: linear-gradient(135deg, var(--lav-ultra) 0%, #fff5f5 100%);
+            border: 2px solid var(--border);
+            border-radius: 36px;
+            padding: 4.5rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .appt-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, .1) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .appt-card::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(251, 146, 60, .08) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .appt-title {
+            font-family: var(--font-head);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+            color: var(--deep);
+            line-height: 1.18;
+            margin-bottom: .8rem;
+        }
+
+        .appt-title em {
+            font-style: italic;
+            color: var(--lavender);
+            font-family: var(--font-body);
+            font-weight: 500;
+        }
+
+        .appt-desc {
+            font-size: .92rem;
+            color: var(--muted);
+            max-width: 480px;
+            line-height: 1.78;
+        }
+
+        .appt-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .85rem;
+            margin-top: 1.8rem;
+        }
+
+        .contact-chip {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 100px;
+            padding: .48rem 1rem;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--deep);
+        }
+
+        .appt-btns {
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+       MARQUEE
+       ============================================================ */
+        .marquee-wrap {
+            background: linear-gradient(90deg, var(--lavender), var(--lav-mid));
+            padding: .85rem 0;
+            overflow: hidden;
+        }
+
+        .mq-track {
+            display: flex;
+            gap: 2.5rem;
+            width: max-content;
+            animation: mq 20s linear infinite;
+        }
+
+        .mq-item {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .73rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .85);
+            white-space: nowrap;
+        }
+
+        .mq-star {
+            color: var(--gold);
+        }
+
+        @keyframes mq {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* ============================================================
+       FOOTER
+       ============================================================ */
+        footer {
+            background: var(--deep);
+            color: rgba(255, 255, 255, .65);
+            padding: 4rem 0 2rem;
+        }
+
+        .f-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .f-brand-logo {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            margin-bottom: .85rem;
+        }
+
+        .f-brand-logo .n-logo-icon {
+            box-shadow: none;
+        }
+
+        .f-brand-logo .n-logo-text {
+            color: var(--white);
+        }
+
+        .f-brand-desc {
+            font-size: .84rem;
+            line-height: 1.72;
+            max-width: 235px;
+        }
+
+        .f-socials {
+            display: flex;
+            gap: .6rem;
+            margin-top: 1.2rem;
+        }
+
+        .fs {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .78rem;
+            cursor: pointer;
+            transition: border-color .2s, color .2s, background .2s;
+        }
+
+        .fs:hover {
+            border-color: var(--lavender);
+            color: var(--lavender);
+            background: rgba(139, 92, 246, .1);
+        }
+
+        .f-col h4 {
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .f-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .55rem;
+        }
+
+        .f-col ul li a {
+            font-size: .83rem;
+            transition: color .2s;
+        }
+
+        .f-col ul li a:hover {
+            color: var(--lav-mid);
+        }
+
+        .f-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding-top: 1.5rem;
+            font-size: .76rem;
+        }
+
+        /* ============================================================
+       SCROLL TOP
+       ============================================================ */
+        .scr-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--lavender);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 6px 22px rgba(139, 92, 246, .45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s, transform .2s;
+            z-index: 99;
+        }
+
+        .scr-top.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scr-top:hover {
+            transform: translateY(-3px) scale(1.08);
+        }
+
+        /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+        @media(max-width:960px) {
+
+            .hero-inner,
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .photo-wrap {
+                width: 300px;
+                height: 370px;
+            }
+
+            .svc-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .test-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .appt-card {
+                grid-template-columns: 1fr;
+            }
+
+            .f-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .n-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .cred-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:600px) {
+
+            .svc-grid,
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .f-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fbubble.tl {
+                left: 0;
+            }
+
+            .fbubble.br {
+                right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+       BACKGROUND
+       ============================================================ -->
+    <div class="aura" aria-hidden="true">
+        <div class="aura-blob a1"></div>
+        <div class="aura-blob a2"></div>
+        <div class="aura-blob a3"></div>
+        <div class="aura-blob a4"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <div class="n-logo">
+                <div class="n-logo-icon">🌸</div>
+                <div class="n-logo-text">Dr. <span>Fatima</span></div>
+            </div>
+
+            <ul class="n-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#appointment" class="n-book">Book Visit</a></li>
+            </ul>
+
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+       HERO
+       ============================================================ -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-inner">
+
+                <!-- Text -->
+                <div class="hero-text reveal">
+                    <div class="hero-tag">
+                        <span class="tag tag-lav"><span class="pulse lav"></span> Pediatric Specialist · Est.
+                            2012</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Little Ones<br>
+                        Deserve the<br>
+                        <span class="name-gradient">Best Care ✨</span>
+                    </h1>
+
+                    <p class="hero-sub">
+                        Dr. Fatima is a board-certified pediatrician who believes every child is extraordinary. With a
+                        gentle heart and expert hands, she guides families through every milestone — from first breath
+                        to first steps and beyond.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#appointment" class="btn btn-lav">🗓 Book Appointment</a>
+                        <a href="#about" class="btn btn-outline">Meet Dr. Fatima →</a>
+                    </div>
+
+                    <!-- Info chips -->
+                    <div class="info-chips">
+                        <div class="ic"><span class="em">👶</span> Newborn to 18 yrs</div>
+                        <div class="ic"><span class="em">📍</span> 3 Clinic Locations</div>
+                        <div class="ic"><span class="em">💻</span> Telehealth Available</div>
+                    </div>
+                </div>
+
+                <!-- Visual -->
+                <div class="hero-visual reveal">
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+
+                    <div class="photo-wrap">
+                        <div class="photo-ring"></div>
+                        <div class="photo-card">
+                            <!--
+                DEMO IMAGE — Replace with Dr. Fatima's portrait.
+                Best: warm smile, professional attire, light background. 500×600px.
+              -->
+                            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&q=80"
+                                alt="Dr. Fatima — Pediatrician" />
+                        </div>
+                    </div>
+
+                    <!-- Floating bubbles -->
+                    <div class="fbubble tl">
+                        <span class="fb-em">💜</span>
+                        <div class="fb-txt">
+                            <strong>4,200+ Children</strong>
+                            Under her care
+                        </div>
+                    </div>
+                    <div class="fbubble br">
+                        <span class="fb-em">⭐</span>
+                        <div class="fb-txt">
+                            <strong>4.9 Star Rating</strong>
+                            600+ parent reviews
+                        </div>
+                    </div>
+
+                    <!-- Orbit planets -->
+                    <div class="planet pl1"></div>
+                    <div class="planet pl2"></div>
+                    <div class="planet pl3"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       AGE STRIP
+       ============================================================ -->
+    <section class="age-strip">
+        <div class="container">
+            <div class="age-inner reveal">
+                <span class="age-label">We See:</span>
+                <div class="age-pills sg">
+                    <div class="ap">🍼 Newborns</div>
+                    <div class="ap">👶 Infants</div>
+                    <div class="ap">🧒 Toddlers</div>
+                    <div class="ap">🎒 School Age</div>
+                    <div class="ap">🧑‍🎤 Teens</div>
+                    <div class="ap">💻 Telehealth</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       MARQUEE
+       ============================================================ -->
+    <div class="marquee-wrap" aria-hidden="true">
+        <div class="mq-track">
+            <div class="mq-item"><span class="mq-star">✦</span> Well-Child Visits</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Vaccinations</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Sick Child Care</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Growth Tracking</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Developmental Screening</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Same-Day Appointments</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Nutrition Counseling</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Telehealth Sessions</div>
+            <!-- duplicate for seamless loop -->
+            <div class="mq-item"><span class="mq-star">✦</span> Well-Child Visits</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Vaccinations</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Sick Child Care</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Growth Tracking</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Developmental Screening</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Same-Day Appointments</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Nutrition Counseling</div>
+            <div class="mq-item"><span class="mq-star">✦</span> Telehealth Sessions</div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+       SERVICES
+       ============================================================ -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="svc-top reveal">
+                <div>
+                    <span class="s-label">Our Specialties</span>
+                    <h2 class="s-title">Care That <em>Grows</em> With Your Child</h2>
+                </div>
+                <a href="#appointment" class="btn btn-outline">All Services →</a>
+            </div>
+
+            <div class="svc-grid sg">
+                <div class="svc-card v-lav reveal">
+                    <div class="svc-em">👶</div>
+                    <h3>Newborn & Infant Care</h3>
+                    <p>First checkups, weight checks, feeding support, and jaundice monitoring in the precious early
+                        weeks of life.</p>
+                </div>
+                <div class="svc-card v-pch reveal">
+                    <div class="svc-em">💉</div>
+                    <h3>Immunizations</h3>
+                    <p>Full CDC vaccination schedule from birth through adolescence, given with a gentle, fear-free
+                        technique.</p>
+                </div>
+                <div class="svc-card v-sage reveal">
+                    <div class="svc-em">📊</div>
+                    <h3>Growth & Development</h3>
+                    <p>Milestone screenings, height & weight charting, and early intervention support to keep
+                        development on track.</p>
+                </div>
+                <div class="svc-card v-rose reveal">
+                    <div class="svc-em">🤒</div>
+                    <h3>Sick Child Visits</h3>
+                    <p>Same-day slots for fevers, ear infections, sore throats, rashes, and other sudden childhood
+                        illnesses.</p>
+                </div>
+                <div class="svc-card v-gold reveal">
+                    <div class="svc-em">🧠</div>
+                    <h3>Behavioral Health</h3>
+                    <p>Compassionate screening for ADHD, anxiety, autism, and learning differences — with warm
+                        specialist referrals.</p>
+                </div>
+                <div class="svc-card v-lav reveal">
+                    <div class="svc-em">🥗</div>
+                    <h3>Nutrition Counseling</h3>
+                    <p>Expert guidance on feeding, allergies, healthy weight, and building lifelong positive
+                        relationships with food.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       STATS
+       ============================================================ -->
+    <section class="stats-row">
+        <div class="container">
+            <div class="stats-inner sg">
+                <div class="stat-card reveal">
+                    <div class="stat-emoji">🏥</div>
+                    <div class="stat-num">12<span>+</span></div>
+                    <div class="stat-lbl">Years of Practice</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-emoji">👨‍👩‍👦</div>
+                    <div class="stat-num">4.2<span>k</span></div>
+                    <div class="stat-lbl">Families Served</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-emoji">⭐</div>
+                    <div class="stat-num">4.9<span>★</span></div>
+                    <div class="stat-lbl">Average Rating</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-emoji">💜</div>
+                    <div class="stat-num">99<span>%</span></div>
+                    <div class="stat-lbl">Parent Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       ABOUT DR. FATIMA
+       ============================================================ -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+
+                <!-- Text -->
+                <div class="about-text reveal">
+                    <span class="s-label">About the Doctor</span>
+                    <div class="fatima-name">Dr. Fatima</div>
+
+                    <p class="about-bio">
+                        Dr. Fatima has devoted her career to the health, happiness, and development of children. Born
+                        into a family of educators, she approaches every consultation as a collaboration — listening
+                        carefully to both parents and children, answering every question with patience, and celebrating
+                        every milestone together.
+                    </p>
+                    <p class="about-bio" style="margin-top:-.8rem;">
+                        Her practice is a safe, joyful space where children feel seen and parents feel supported. From a
+                        newborn's first exam to a teenager's sports physical, Dr. Fatima is there every step of the way.
+                    </p>
+
+                    <!-- Credential cards grid -->
+                    <div class="cred-grid sg">
+                        <div class="cred-card reveal">
+                            <div class="ci-icon">🎓</div>
+                            <div class="ci-head">MD — Aga Khan University</div>
+                            <div class="ci-sub">Pediatric Residency, Top Graduate</div>
+                        </div>
+                        <div class="cred-card reveal">
+                            <div class="ci-icon">📜</div>
+                            <div class="ci-head">Board Certified Pediatrician</div>
+                            <div class="ci-sub">American Board of Pediatrics</div>
+                        </div>
+                        <div class="cred-card reveal">
+                            <div class="ci-icon">🏆</div>
+                            <div class="ci-head">Top Doctor Award 2022–2024</div>
+                            <div class="ci-sub">City Health & Wellness Magazine</div>
+                        </div>
+                        <div class="cred-card reveal">
+                            <div class="ci-icon">🌸</div>
+                            <div class="ci-head">Fear-Free Certified</div>
+                            <div class="ci-sub">Reducing medical anxiety in kids</div>
+                        </div>
+                    </div>
+
+                    <a href="#appointment" class="btn btn-lav">🗓 Book a Visit with Dr. Fatima</a>
+                </div>
+
+                <!-- Visual -->
+                <div class="about-vis reveal">
+                    <!-- Main photo -->
+                    <div class="av-main">
+                        <!--
+              DEMO IMAGE — Replace with Dr. Fatima in clinic / with patients.
+            -->
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&q=80"
+                            alt="Dr. Fatima in clinic" />
+                    </div>
+
+                    <!-- Small photo -->
+                    <div class="av-sm">
+                        <!--
+              DEMO IMAGE — Replace with clinic / award / team photo.
+            -->
+                        <img src="https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=400&q=80"
+                            alt="Bloom Pediatric clinic" />
+                    </div>
+
+                    <!-- Name card on photo -->
+                    <div class="av-namecard">
+                        <div class="nc-name">Dr. Fatima</div>
+                        <div class="nc-tag">Board-Certified Pediatrician</div>
+                    </div>
+
+                    <!-- Years badge -->
+                    <div class="av-years">
+                        <div class="yn">12</div>
+                        <span class="yl">Years of<br>Excellence</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       TESTIMONIALS
+       ============================================================ -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="test-head reveal">
+                <span class="s-label">Parent Stories</span>
+                <h2 class="s-title">Families <em>Love</em> Dr. Fatima 💜</h2>
+            </div>
+
+            <div class="test-grid sg">
+                <div class="test-card reveal">
+                    <div class="tc-stars">★★★★★</div>
+                    <p class="tc-q">"Dr. Fatima diagnosed my son's allergy when three other doctors missed it. She truly
+                        listens. We drive 45 minutes just to see her — completely worth it every time."</p>
+                    <div class="tc-auth">
+                        <div class="tc-av">👩‍👦</div>
+                        <div>
+                            <div class="tc-name">Layla A.</div>
+                            <div class="tc-role">Mother of Zaid, 3 years old</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="test-card reveal">
+                    <div class="tc-stars">★★★★★</div>
+                    <p class="tc-q">"My twins were born premature and Dr. Fatima guided us through every worry with calm
+                        expertise. She is a blessing to our family. Cannot imagine anyone else caring for our children."
+                    </p>
+                    <div class="tc-auth">
+                        <div class="tc-av">👨‍👧‍👦</div>
+                        <div>
+                            <div class="tc-name">Omar & Nadia K.</div>
+                            <div class="tc-role">Parents of twins, 18 months</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="test-card reveal">
+                    <div class="tc-stars">★★★★★</div>
+                    <p class="tc-q">"My daughter was terrified of doctors. Dr. Fatima spent extra time just talking to
+                        her, letting her hold the stethoscope. Now she calls her 'the nice doctor.' We are so grateful."
+                    </p>
+                    <div class="tc-auth">
+                        <div class="tc-av">👩</div>
+                        <div>
+                            <div class="tc-name">Sana M.</div>
+                            <div class="tc-role">Mother of Hana, 5 years old</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       APPOINTMENT
+       ============================================================ -->
+    <section class="appt" id="appointment">
+        <div class="container">
+            <div class="appt-card reveal">
+                <div>
+                    <span class="s-label">Ready to Begin?</span>
+                    <h2 class="appt-title">Book Your Child's Visit<br>with <em>Dr. Fatima</em> Today</h2>
+                    <p class="appt-desc">
+                        New patients are warmly welcomed. Same-day sick visits often available. Telehealth appointments
+                        can be scheduled within 24 hours. We speak English, Urdu, and Arabic.
+                    </p>
+                    <div class="appt-contacts">
+                        <div class="contact-chip">📞 +8801577218105</div>
+                        <div class="contact-chip">📧 hello@drfatima.care</div>
+                        <div class="contact-chip">📍 College Road, Mymensingh</div>
+                    </div>
+                </div>
+                <div class="appt-btns">
+                    <a href="tel:+15553219870" class="btn btn-lav">📞 Call Now</a>
+                    <a href="mailto:hello@drfatima.care" class="btn btn-peach">✉️ Email Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+    <footer>
+        <div class="container">
+            <div class="f-grid">
+                <div>
+                    <div class="f-brand-logo">
+                        <div class="n-logo-icon">🌸</div>
+                        <div class="n-logo-text">Dr. <span style="color:var(--lav-mid)">Fatima</span></div>
+                    </div>
+                    <p class="f-brand-desc">Gentle, expert pediatric care for children of all ages. Growing healthy
+                        futures, one family at a time.</p>
+                    <div class="f-socials">
+                        <div class="fs">f</div>
+                        <div class="fs">ig</div>
+                        <div class="fs">in</div>
+                        <div class="fs">yt</div>
+                    </div>
+                </div>
+
+                <div class="f-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Dr. Fatima</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#appointment">Book a Visit</a></li>
+                    </ul>
+                </div>
+
+                <div class="f-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Newborn Care</a></li>
+                        <li><a href="#">Immunizations</a></li>
+                        <li><a href="#">Sick Visits</a></li>
+                        <li><a href="#">Telehealth</a></li>
+                        <li><a href="#">Nutrition</a></li>
+                    </ul>
+                </div>
+
+                <div class="f-col">
+                    <h4>Office Hours</h4>
+                    <ul>
+                        <li><a>Mon – Fri: 8 AM – 5 PM</a></li>
+                        <li><a>Saturday: 9 AM – 1 PM</a></li>
+                        <li><a>Sunday: Closed</a></li>
+                        <li><a style="color:var(--lav-mid)">Telehealth: 7 Days ✓</a></li>
+                        <li><a style="color:var(--sage)">Urdu & Arabic ✓</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="f-bottom">
+                <span>© 2025 Dr. Fatima Pediatric Care. All rights reserved.</span>
+                <span>Privacy Policy · Terms of Use</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <button class="scr-top" id="scrollTop" aria-label="Back to top">↑</button>
+
+    <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+    <script>
+        /* Navbar glassmorphism on scroll */
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+        /* Scroll to top */
+        const stt = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => stt.classList.toggle('show', window.scrollY > 400));
+        stt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* Reveal on scroll */
+        const rEls = document.querySelectorAll('.reveal');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        rEls.forEach(el => obs.observe(el));
+
+        /* Mobile hamburger */
+        const hbg = document.getElementById('hamburger');
+        const nls = document.querySelector('.n-links');
+        hbg.addEventListener('click', () => {
+            const open = nls.style.display === 'flex';
+            nls.style.display = open ? 'none' : 'flex';
+            nls.style.flexDirection = 'column';
+            nls.style.position = 'absolute';
+            nls.style.top = '68px';
+            nls.style.left = nls.style.right = '0';
+            nls.style.background = 'rgba(249,245,255,.97)';
+            nls.style.padding = '1.5rem 2rem';
+            nls.style.gap = '1.2rem';
+            nls.style.backdropFilter = 'blur(18px)';
+            nls.style.boxShadow = '0 8px 30px rgba(0,0,0,.08)';
+            if (open) nls.style.display = 'none';
+        });
+    </script>
+
+</body>
+
+</html>
